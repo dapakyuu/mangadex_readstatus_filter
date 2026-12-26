@@ -21,8 +21,8 @@ jobs:
           node build.mjs
           git diff --exit-code
           mkdir rilis
-          cp ./*.user.js rilis/MangaDex-Title-Filter-${GITHUB_REF_NAME#v}.user.js
-          (cd extension && zip -qr ../rilis/MangaDex-Title-Filter-${GITHUB_REF_NAME#v}-extension.zip .)
+          cp mangadex-filter.user.js rilis/
+          (cd extension && zip -qr ../rilis/mangadex-filter-extension.zip .)
       - name: Terbitkan
         env:
           GH_TOKEN: ${{ github.token }}
