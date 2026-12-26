@@ -1,0 +1,29 @@
+# Push tag v* (mis. v2.1) membuat rilis berisi userscript dan ekstensi. Catatan rilisnya diambil dari pesan tag.
+name: Rilis
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil pesan tag
+        run: git fetch -f origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+      - name: Buat userscript dan zip ekstensi
+        run: |
+          grep -q "\"version\": \"${GITHUB_REF_NAME#v}" extension/manifest.json
+          node build.mjs
+          git diff --exit-code
+          mkdir rilis
+          cp ./*.user.js rilis/MangaDex-Title-Filter-${GITHUB_REF_NAME#v}.user.js
+          (cd extension && zip -qr ../rilis/MangaDex-Title-Filter-${GITHUB_REF_NAME#v}-extension.zip .)
+      - name: Terbitkan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" rilis/* --verify-tag --title "$GITHUB_REF_NAME – MangaDex Title Filter" --notes "$(git tag -l --format='%(contents:body)' "$GITHUB_REF_NAME")"

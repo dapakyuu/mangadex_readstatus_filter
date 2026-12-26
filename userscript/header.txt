@@ -1,0 +1,20 @@
+// ==UserScript==
+// @name         MangaDex Read Status Filter for Advanced Search
+// @namespace    http://tampermonkey.net/
+// @version      2.1
+// @description  Filter titles on every MangaDex page by read status, genre/tag, content rating, publication status, demographic and language
+// @author       dapakyuu
+// @homepageURL  https://github.com/dapakyuu/mangadex_readstatus_filter
+// @match        https://mangadex.org/*
+// @run-at       document-start
+// @grant        unsafeWindow
+// @grant        GM_xmlhttpRequest
+// @grant        GM_setValue
+// @grant        GM_getValue
+// @grant        GM_deleteValue
+// @grant        GM_registerMenuCommand
+// @connect      api.mangadex.org
+// @connect      auth.mangadex.org
+// ==/UserScript==
+
+// File ini dihasilkan oleh build.mjs. Ubah kodenya di folder extension/ dan userscript/, bukan di sini.

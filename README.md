@@ -1,108 +1,44 @@
-# MangaDex Read Status Filter for Advanced Search
+# MangaDex Title Filter
 
-[![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Userscript-blue?logo=tampermonkey)](https://www.tampermonkey.net/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+Menyaring judul di semua halaman MangaDex yang punya daftar judul: Advanced Search, Recently Added, Latest Updates, grup, author, tag, MDList, Library, Updates, Reading History, related, sampai beranda. Tersedia sebagai ekstensi Chrome/Edge dan sebagai userscript. Filternya sama; pasang salah satu saja.
 
-Tampermonkey userscript that adds a **filter based on user reading status** (Reading, Completed, Dropped, etc.) to the **MangaDex Advanced Search** page.  
-This script helps users filter manga according to the statuses stored in their MangaDex account.
+## Pasang
 
----
+Kedua berkasnya ada di [rilis terbaru](https://github.com/dapakyuu/mangadex_readstatus_filter/releases/latest).
 
-## ✨ Features
-- Adds a **Read Status** dropdown next to the Reset filter button.
-- Supported statuses:
-  - All
-  - Not Added
-  - Reading
-  - On Hold
-  - Plan to Read
-  - Dropped
-  - Re‑Reading
-  - Completed
-- **Apply** button to instantly hide/show manga according to status.
-- **Set Config** button to save MangaDex OAuth credentials (username, password, client_id, client_secret).
-- Configuration is stored **persistently** using Tampermonkey storage.
-- Filter remains active when:
-  - Navigating **Back/Forward** in the browser.
-  - Switching pages (page=1 → page=2, etc.).
-- Automatically reapplies the last selected status after reload/back/page change.
-- Interactive popup with animations for configuration and notifications.
+**Ekstensi (Chrome/Edge 111+):** unduh `…-extension.zip` dan ekstrak. Buka `chrome://extensions`, aktifkan **Developer mode**, klik **Load unpacked**, lalu pilih folder hasil ekstrak.
 
----
+**Userscript (Tampermonkey):** klik berkas `….user.js` di rilis, lalu **Install**. Kalau sudah memakai versi 1.0, buka script lama di Tampermonkey dan ganti seluruh isinya dengan isi berkas itu, supaya akun yang sudah diisi ikut terpakai.
 
-## 📦 Installation
-1. **Install Tampermonkey**
-   - Download and install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
+Kalau memakai ekstensi, matikan script 1.0 di Tampermonkey supaya judul tidak disaring dua kali.
 
-2. **Obtain MangaDex Credentials**
-   - Visit [MangaDex API Personal Clients](https://api.mangadex.org/docs/02-authentication/personal-clients).
-   - Log in with your MangaDex account.
-   - Create a **Personal Client**.
-   - Save the following information:
-     - `client_id`
-     - `client_secret`
-   - Make sure you also know your MangaDex **username** and **password**.
+## Pakai
 
-3. **Install the Script**
-   - Install the script directly from [GreasyFork](https://greasyfork.org/en/scripts/559036-mangadex-read-status-filter-for-advanced-search).
-   
-   <img width="1532" height="723" alt="image" src="https://github.com/user-attachments/assets/04073568-60c4-4ac1-a98a-93ff5bcc22da" />
-4. **Configure the Script**
-   - Open the [MangaDex Advanced Search](https://mangadex.org/titles) page.
-   - Click the **Set Config** button.
-   - Enter:
-     - Username
-     - Password
-     - Client ID
-     - Client Secret
-   - Click **Save** → credentials are stored in Tampermonkey.
-   - Refresh the page to log in again.
+Hasil langsung berubah tanpa tombol Apply, dan filter tetap berlaku saat pindah halaman.
 
-5. **Use the Filter**
-   - Select a reading status from the **Read Status** dropdown.
-   - Click **Apply** → manga will be filtered accordingly.
-   - Navigate to other pages (page=2, page=3, etc.) → filter is automatically reapplied.
-   - Click **Reset filters** to clear all filters.
+- Klik pilihan sekali untuk mewajibkan, dua kali untuk mengecualikan, tiga kali untuk membatalkan.
+- **Status baca:** bisa lebih dari satu, misalnya Not Added dan Plan to Read.
+- **Genre dan tag:** 77 tag MangaDex, dengan mode **Semua tag** atau **Salah satu**. Angkanya adalah jumlah judul di halaman ini.
+- **Lainnya:** rating konten, status terbit, demografi, bahasa asal, dan pencarian judul (termasuk judul alternatif).
+- **Tampilan:** jeda filter, redupkan alih-alih sembunyikan, dan label status baca di sampul.
+- Kalau tidak ada yang cocok di satu halaman, **Cari di halaman berikutnya** membuka sampai 10 halaman berikutnya.
 
----
+## Panel
 
-## 🛠️ Technology
-- **Tampermonkey API**: `GM_xmlhttpRequest`, `GM_setValue`, `GM_getValue`
-- **MangaDex API**:
-  - `POST /token` for login
-  - `GET /manga/status` for bulk status
-  - `GET /manga/status?statuses[]=` for filtered status
-- **JavaScript ES6** with async/await
-- **MutationObserver** to detect MangaDex SPA navigation
-- **History API** (`pushState`, `replaceState`, `popstate`) to detect page changes
+- **Ekstensi, menempel (bawaan):** klik ikon ekstensi. Jumlah judul yang cocok tampil di ikon. Popup ini milik browser, jadi tidak bisa digeser atau diubah ukurannya.
+- **Ekstensi, dilepas:** klik **Lepas** di popup. Panel melayang di halaman, dan ikon ekstensi menjadi tombol buka/kecilkan. Klik **Tempel** untuk mengembalikannya. Di Chrome sebelum versi 127, popup tidak terbuka sendiri setelah ditempel; klik ikonnya.
+- **Userscript:** klik tombol **Filter** di kanan bawah halaman. Panelnya selalu melayang.
+- **Panel melayang:** geser lewat bagian judulnya, ubah ukuran dari tepi atau sudut mana pun, dan kecilkan menjadi tombol dengan tanda minus atau Esc. Tombol kecilnya juga bisa digeser. Posisi dan ukuran diingat; mengembalikannya ada di bagian **Tampilan**.
 
----
+## Data dan akun
 
-## 📖 Example Screenshots
-- **Read Status** dropdown and other buttons next to Reset button  
-  <img width="1048" height="235" alt="image" src="https://github.com/user-attachments/assets/db44ae21-a10c-4c1c-89dd-bd5dff9ada55" />
+- Filter genre dan filter lain selain status baca tidak membuat permintaan API. Datanya dibaca dari kartu judul dan dari respons yang memang sudah diminta situs.
+- Status baca adalah data akun, jadi tetap butuh API: satu permintaan, disimpan 10 menit. Cukup login di mangadex.org. Kalau tidak login di situs, isi personal API client di bagian **Akun**.
+- Token, client secret, dan password (hanya kalau **Simpan password** dicentang) disimpan tanpa enkripsi di penyimpanan ekstensi/Tampermonkey, dan hanya dikirim ke `auth.mangadex.org` dan `api.mangadex.org`.
+- Judul yang datanya tidak diketahui tidak disembunyikan. Jumlahnya ditulis di panel.
 
-- **Set Config** popup for credentials  
-  <img width="464" height="498" alt="image" src="https://github.com/user-attachments/assets/70dc70da-ffd0-43a8-97dc-23b5fd21532c" />
+## Mengubah kode
 
----
+Kode utama ada di `extension/`. Setelah mengubahnya, jalankan `node build.mjs` untuk membuat ulang userscript.
 
-## 👤 Credit
-- Author: **dapakyuu**
-- GitHub: [https://github.com/dapakyuu/mangadex_readstatus_filter](https://github.com/dapakyuu/mangadex_readstatus_filter)
-
----
-
-## 📜 License
-MIT License – free to use, modify, and distribute with proper credit.
-
----
-
-## 📝 Additional Notes
-- This script requires a MangaDex account and OAuth credentials to fetch reading statuses.
-- If the manga list is still loading, the filter will retry automatically after a few seconds.
-- Future improvements may include:
-  - Adding a loading indicator when applying filters.
-  - Saving filter preferences per user.
-  - Integration with favorite manga lists.
+Rilis baru: naikkan versi di `extension/manifest.json`, `userscript/header.txt`, dan `build.mjs`, lalu push tag seperti `v2.2`.
