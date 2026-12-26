@@ -41,4 +41,4 @@ Hasil langsung berubah tanpa tombol Apply, dan filter tetap berlaku saat pindah 
 
 Kode utama ada di `extension/`. Setelah mengubahnya, jalankan `node build.mjs` untuk membuat ulang userscript.
 
-Rilis baru: naikkan versi di `extension/manifest.json`, `userscript/header.txt`, dan `build.mjs`, lalu push tag seperti `v2.2`.
+Rilis baru: naikkan versi di `extension/manifest.json` dan `userscript/header.txt`, jalankan `node build.mjs`, lalu push tag seperti `v2.2`.
